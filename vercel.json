@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "web/**", "use": "@vercel/static" },
+    { "src": "api/quote.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/quote", "dest": "/api/quote.js" },
+    { "src": "/(.*)", "dest": "/web/$1" }
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Par — stock token versus the share</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;1,9..144,560&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Par</div>
+    <p class="lede">The stock token is not the share. This is how far above the share a buyer would pay.</p>
+    <button id="connect" type="button">Connect wallet</button>
+  </header>
+
+  <main>
+    <section class="tape" aria-live="polite">
+      <form id="lookup">
+        <label for="ticker">Ticker</label>
+        <input id="ticker" name="ticker" value="NVDA" maxlength="8" autocomplete="off" spellcheck="false">
+        <button type="submit">Read quote</button>
+      </form>
+      <div class="picks" id="picks">
+        <button type="button" data-ticker="NVDA">NVDA</button>
+        <button type="button" data-ticker="AAPL">AAPL</button>
+        <button type="button" data-ticker="TSLA">TSLA</button>
+        <button type="button" data-ticker="AMZN">AMZN</button>
+        <button type="button" data-ticker="MSFT">MSFT</button>
+      </div>
+      <p id="halt" class="halt" hidden>Trading halt on this quote.</p>
+      <p id="figure" class="figure">—</p>
+      <p id="side" class="side">Ask for a quote.</p>
+      <dl class="rows">
+        <div><dt>Share ask</dt><dd id="share">—</dd></div>
+        <div><dt>Token ask</dt><dd id="tokenPx">—</dd></div>
+        <div><dt>Stock token</dt><dd id="stockToken">—</dd></div>
+        <div><dt>Quoted</dt><dd id="when">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="rule">
+      <h2>Your ceiling</h2>
+      <p>Set the largest premium you will accept, in percent. A mark burns 1 PAR and writes the two prices you see here. The chain does not check Robinhood. PAR does not pay you the difference.</p>
+      <label for="ceiling">Max premium, percent</label>
+      <input id="ceiling" inputmode="decimal" value="0.50">
+      <div class="actions">
+        <button id="set" type="button">Set ceiling</button>
+        <button id="mark" type="button">Burn 1 PAR and mark</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Quotes come from Robinhood’s public price feed for chain 4663. Par’s contract is on Base. It holds no shares and no deposits. Unaudited.</p>
+    <p id="links"></p>
+  </footer>
+  <script src="/config.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
